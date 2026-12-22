@@ -11,7 +11,7 @@ WordPress only loads must-use plugins from the top level of `mu-plugins`, not fr
 From `wp-content/mu-plugins/` (create it if it doesn't exist):
 
 ```sh
-git clone git@github.com:dekiru-uk/shhhhussy.git
+git clone https://github.com/dekiru-uk/shhhhussy.git
 cp shhhhussy/shhhhussy-loader.php .
 ```
 
