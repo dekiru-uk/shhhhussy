@@ -4,9 +4,39 @@ A tiny WordPress must-use plugin that disables the email notifications sent afte
 
 ## Installation
 
-Copy `shhhhussy.php` into `wp-content/mu-plugins/`, creating the folder if it doesn't exist.
+WordPress only loads must-use plugins from the top level of `mu-plugins`, not from subfolders, so a clone needs the small loader file copied next to it.
 
-Put the file directly in `mu-plugins`, not in a subfolder: WordPress only loads must-use plugins from the top level. There is nothing to activate or configure. It appears in the admin under **Plugins → Must-Use**.
+### With git (recommended)
+
+From `wp-content/mu-plugins/` (create it if it doesn't exist):
+
+```sh
+git clone git@github.com:dekiru-uk/shhhhussy.git
+cp shhhhussy/shhhhussy-loader.php .
+```
+
+Which gives you:
+
+```
+mu-plugins/
+├── shhhhussy-loader.php
+└── shhhhussy/
+    ├── README.md
+    ├── shhhhussy-loader.php
+    └── shhhhussy.php
+```
+
+Copy the loader rather than symlinking it, and keep the folder name as `shhhhussy`, or it won't find the plugin.
+
+To update, run `git pull` inside `mu-plugins/shhhhussy/`.
+
+### Without git
+
+Copy `shhhhussy.php` straight into `wp-content/mu-plugins/`. The loader isn't needed.
+
+### Check it's loaded
+
+Shhhhussy should be listed in the admin under **Plugins → Must-Use**. There is nothing to activate or configure.
 
 ## What it does
 
@@ -30,7 +60,7 @@ It returns `false` from two core filters, available since WordPress 5.5:
 
 ## Uninstalling
 
-Delete `shhhhussy.php` from `wp-content/mu-plugins/`.
+Delete `shhhhussy-loader.php` and the `shhhhussy` folder from `wp-content/mu-plugins/`, or just `shhhhussy.php` if you installed without git.
 
 ## Licence
 
